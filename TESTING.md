@@ -67,10 +67,10 @@ curl.exe -i http://localhost:5000/api/unknown
 - Server startup: Verified manually.
 - Health endpoint: Verified manually.
 - Unknown API route: Verified manually.
-- Automated backend tests: Authentication tests implemented (7 passing).
+- Automated backend tests: Authentication and Incident API tests implemented (16 passing).
 - MongoDB integration tests: Not implemented yet.
 - Authentication tests: See the Authentication Tests section below.
-- Incident-management tests: Not implemented yet.
+- Incident-management tests: See the Incident API Tests section below.
 
 ## MongoDB Connection Tests
 
@@ -114,3 +114,23 @@ Note: These are schema configuration checks. Database user creation and duplicat
 **Result:** PASS (7 tests)
 
 Note: Authentication tests use stubbed User queries and do not verify database persistence. The interactive account-provisioning CLI and live MongoDB/API integration have not been tested yet.
+
+## Incident API Tests
+
+**Command:** `npm test`
+**Working directory:** `server/`
+
+**Actual:** Node.js test runner reported 16 tests passed and 0 failed (7 authentication tests and 9 incident API tests).
+
+**Verified cases:**
+- Creating incidents with trimmed fields and schema defaults; rejecting missing text and unsupported severity.
+- Listing incidents with status/severity filters; rejecting invalid filters.
+- Rejecting malformed incident IDs and returning not found for missing incidents.
+- ADMIN assignment to an ENGINEER; rejecting invalid assignees and non-ADMIN assignment attempts.
+- ADMIN status updates and ENGINEER updates limited to assigned incidents.
+- Rejecting unsupported status values and requests without authentication.
+- Returning a generic server error for simulated database failures.
+
+**Result:** PASS (16 tests)
+
+Note: Tests use isolated model stubs and do not connect to MongoDB; database persistence and live database/API integration remain unverified.

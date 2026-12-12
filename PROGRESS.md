@@ -35,18 +35,17 @@ Build a lightweight MERN incident management platform for development teams as p
 ## Current Project State
 - Express server foundation and MongoDB connection are implemented.
 - Backend authentication and role-based authorization are implemented.
-- User and Incident models are defined; incident API/business logic is not implemented yet.
+- User and Incident models and authenticated incident-management API are implemented.
 - Frontend is still the default Vite starter screen.
 
 ## Next Task
-Implement incident API endpoints for creating, listing, assigning and updating incidents.
+Implement dashboard statistics and incident filtering improvements.
 
 ## Remaining Development Phases
-1. Incident creation, listing, assignment and status updates.
-2. Dashboard statistics and filtering.
-3. React frontend implementation.
-4. Integration testing, error handling and responsive UI.
-5. README, screenshots and final assessment review.
+1. Dashboard statistics and filtering.
+2. React frontend implementation.
+3. Integration testing, error handling and responsive UI.
+4. README, screenshots and final assessment review.
 
 ## Development Rules
 - Implement one task at a time.
@@ -85,3 +84,11 @@ Implement incident API endpoints for creating, listing, assigning and updating i
 - Implemented GET /api/auth/me with a safe profile that omits password hashes.
 - Added an interactive local CLI for creating ADMIN and ENGINEER accounts; public registration is not exposed.
 - Added Node.js authentication tests; database persistence and live API/database integration testing remain pending.
+
+### Phase 6: Incident Management API — Completed
+
+- Added authenticated endpoints to create incidents, list/filter incidents, and retrieve an incident by ID.
+- Added ADMIN-only assignment to existing ENGINEER users.
+- Added status updates restricted to ADMIN users or the ENGINEER assigned to that incident.
+- Validated incident fields, filters, status values, IDs, and assignee roles.
+- Added automated API tests using isolated model stubs; live MongoDB persistence remains unverified.

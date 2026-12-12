@@ -70,5 +70,19 @@ MongoDB connectivity, authentication, and incident-management functionality have
 
 - Tool: Code0 (VS Code extension)
 - Work: Added bcrypt password hashing, login and authenticated profile endpoints, JWT verification middleware, ADMIN/ENGINEER role authorization, and a local interactive account-provisioning CLI. Public registration is not exposed.
-- Independent verification: Ran `npm test` from `server/`; all 6 authentication tests passed, covering successful login and safe profile output, incorrect credentials, invalid input, missing/invalid JWTs, authenticated `/api/auth/me`, and role restrictions.
+- Independent verification: Ran `npm test` from `server/`; all 7 authentication tests passed, covering password hashing, successful login and safe profile output, incorrect credentials, invalid input, missing/invalid JWTs, authenticated `/api/auth/me`, and role restrictions.
 - Outcome: Backend authentication behavior passed the automated checks. The tests use stubbed User queries; live MongoDB persistence/API integration and interactive CLI execution remain unverified.
+
+### Activity 6: Incident Model
+
+- Tool: Code0 (VS Code extension)
+- Work: Created the Mongoose Incident model with required trimmed title/description, severity and status enums/defaults, User references for creator and optional assignee, and automatic timestamps.
+- Independent verification: Ran the Node.js schema assertion check without connecting to MongoDB; all assertions passed and printed `Incident schema checks passed`.
+- Outcome: Incident schema was created and verified. Database persistence remained untested at that stage.
+
+### Activity 7: Incident Management API
+
+- Tool: Code0 (VS Code extension)
+- Work: Added authenticated incident creation, filtered listing, single-incident retrieval, ADMIN assignment to ENGINEER users, and status updates. ADMIN can update any incident status; an ENGINEER can update status only when assigned to that incident.
+- Independent verification: Ran `npm test` from `server/`; Node's test runner reported 16 tests passed and 0 failed, including 9 incident API tests for successful operations, input/ID validation, missing records, authentication, role/assignment restrictions, and simulated database errors.
+- Outcome: API behavior passed the automated tests using isolated model stubs. Live MongoDB persistence/API integration remains unverified.
