@@ -50,3 +50,11 @@ The Express backend foundation was implemented and both tested endpoints returne
 
 **Limitations:**
 MongoDB connectivity, authentication, and incident-management functionality have not yet been implemented.
+
+### Activity 3: MongoDB Connection Foundation
+
+- Tool: Code0 (VS Code extension)
+- Work: Created the Mongoose connection utility and updated server startup to connect to MongoDB before listening.
+- Independent verification: Confirmed MongoDB connection, HTTP 200 health response, and HTTP 404 unknown-route response.
+- Issue encountered: Node.js default DNS SRV lookup timed out. Explicit DNS server configuration resolved the issue.
+- Outcome: MongoDB Atlas connection and backend startup verified successfully.

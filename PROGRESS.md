@@ -59,3 +59,13 @@ Review and commit the verified Express backend foundation and documentation.
 - Record genuine Code0-assisted activities.
 - Commit after meaningful, tested milestones.
 - Do not add features outside the agreed MVP without approval.
+
+### Phase 3: MongoDB Connection — Completed
+
+- Configured MongoDB Atlas connection using Mongoose.
+- Added `server/config/db.js` with an asynchronous connection function.
+- Updated server startup to wait for MongoDB before listening.
+- Added safe startup failure handling.
+- Resolved Node.js DNS SRV lookup timeout using explicit DNS servers.
+- Verified MongoDB connection and Express startup.
+- Verified health endpoint (HTTP 200) and unknown API route (HTTP 404).

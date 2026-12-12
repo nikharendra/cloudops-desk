@@ -71,3 +71,15 @@ curl.exe -i http://localhost:5000/api/unknown
 - MongoDB integration tests: Not implemented yet.
 - Authentication tests: Not implemented yet.
 - Incident-management tests: Not implemented yet.
+
+## MongoDB Connection Tests
+
+| Test | Expected Result | Actual Result |
+|---|---|---|
+| MongoDB Atlas connection | Successful connection | PASS |
+| Express startup | Server listens on port 5000 | PASS |
+| GET /api/health | HTTP 200 | PASS |
+| GET /api/unknown | HTTP 404 | PASS |
+
+Note: Node.js default DNS SRV resolution initially timed out.
+Explicit DNS servers (8.8.8.8 and 1.1.1.1) resolved the issue.
