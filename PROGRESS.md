@@ -69,3 +69,13 @@ Review and commit the verified Express backend foundation and documentation.
 - Resolved Node.js DNS SRV lookup timeout using explicit DNS servers.
 - Verified MongoDB connection and Express startup.
 - Verified health endpoint (HTTP 200) and unknown API route (HTTP 404).
+
+### Phase 4: User Model — Completed
+
+- Created `server/models/User.js`.
+- Added name, email, password, and role fields.
+- Added required, trimming, lowercase, format, and enum constraints.
+- Configured email uniqueness and password exclusion by default.
+- Enabled automatic timestamps.
+- Verified schema configuration using Node.js assertions.
+- Actual user registration and database persistence will be tested during authentication.

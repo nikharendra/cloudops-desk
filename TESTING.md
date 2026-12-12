@@ -83,3 +83,14 @@ curl.exe -i http://localhost:5000/api/unknown
 
 Note: Node.js default DNS SRV resolution initially timed out.
 Explicit DNS servers (8.8.8.8 and 1.1.1.1) resolved the issue.
+
+## User Model Tests
+
+- User model import: PASS
+- Name required and trimmed: PASS
+- Email required, trimmed, lowercase, unique, and format configured: PASS
+- Password required and excluded by default: PASS
+- Role enum and default: PASS
+- Automatic timestamps: PASS
+
+Note: These are schema configuration checks. Database user creation and duplicate-email behaviour are pending authentication integration.
