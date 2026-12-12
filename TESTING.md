@@ -67,9 +67,9 @@ curl.exe -i http://localhost:5000/api/unknown
 - Server startup: Verified manually.
 - Health endpoint: Verified manually.
 - Unknown API route: Verified manually.
-- Automated backend tests: Not implemented yet.
+- Automated backend tests: Authentication tests implemented (7 passing).
 - MongoDB integration tests: Not implemented yet.
-- Authentication tests: Not implemented yet.
+- Authentication tests: See the Authentication Tests section below.
 - Incident-management tests: Not implemented yet.
 
 ## MongoDB Connection Tests
@@ -94,3 +94,23 @@ Explicit DNS servers (8.8.8.8 and 1.1.1.1) resolved the issue.
 - Automatic timestamps: PASS
 
 Note: These are schema configuration checks. Database user creation and duplicate-email behaviour are pending authentication integration.
+
+## Authentication Tests
+
+**Command:** `npm test`
+**Working directory:** `server/`
+
+**Actual:** Node.js test runner reported 7 tests passed and 0 failed.
+
+**Verified cases:**
+- Successful login returns a JWT and a user profile without a password hash.
+- Incorrect credentials return a generic authentication error.
+- Invalid login input is rejected.
+- Missing and invalid JWTs are rejected.
+- An authenticated request to GET /api/auth/me returns the safe user profile.
+- Role authorization rejects disallowed roles and allows permitted roles.
+- New passwords are automatically hashed, and unchanged password hashes are not re-hashed.
+
+**Result:** PASS (7 tests)
+
+Note: Authentication tests use stubbed User queries and do not verify database persistence. The interactive account-provisioning CLI and live MongoDB/API integration have not been tested yet.

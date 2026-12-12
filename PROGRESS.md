@@ -33,24 +33,20 @@ Build a lightweight MERN incident management platform for development teams as p
 - [x] Verified unknown API endpoint returns HTTP 404.
 
 ## Current Project State
-- Express server foundation implemented and locally tested.
-- MongoDB is not connected yet.
-- Authentication is not implemented yet.
-- Incident models and business logic are not implemented yet.
+- Express server foundation and MongoDB connection are implemented.
+- Backend authentication and role-based authorization are implemented.
+- User and Incident models are defined; incident API/business logic is not implemented yet.
 - Frontend is still the default Vite starter screen.
 
 ## Next Task
-Review and commit the verified Express backend foundation and documentation.
+Implement incident API endpoints for creating, listing, assigning and updating incidents.
 
 ## Remaining Development Phases
-1. MongoDB connection and environment configuration.
-2. User and Incident models.
-3. Authentication and role-based access.
-4. Incident creation, listing, assignment and status updates.
-5. Dashboard statistics and filtering.
-6. React frontend implementation.
-7. Integration testing, error handling and responsive UI.
-8. README, screenshots and final assessment review.
+1. Incident creation, listing, assignment and status updates.
+2. Dashboard statistics and filtering.
+3. React frontend implementation.
+4. Integration testing, error handling and responsive UI.
+5. README, screenshots and final assessment review.
 
 ## Development Rules
 - Implement one task at a time.
@@ -79,3 +75,13 @@ Review and commit the verified Express backend foundation and documentation.
 - Enabled automatic timestamps.
 - Verified schema configuration using Node.js assertions.
 - Actual user registration and database persistence will be tested during authentication.
+
+### Phase 5: Authentication — Completed
+
+- Added bcrypt password hashing to the User model.
+- Implemented POST /api/auth/login with input validation and generic invalid-credential responses.
+- Added JWT creation using JWT_SECRET and JWT_EXPIRES_IN environment variables.
+- Added JWT authentication middleware and ADMIN/ENGINEER role authorization.
+- Implemented GET /api/auth/me with a safe profile that omits password hashes.
+- Added an interactive local CLI for creating ADMIN and ENGINEER accounts; public registration is not exposed.
+- Added Node.js authentication tests; database persistence and live API/database integration testing remain pending.
