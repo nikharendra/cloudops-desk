@@ -35,17 +35,16 @@ Build a lightweight MERN incident management platform for development teams as p
 ## Current Project State
 - Express server foundation and MongoDB connection are implemented.
 - Backend authentication and role-based authorization are implemented.
-- User and Incident models and authenticated incident-management API are implemented.
+- User and Incident models, authenticated incident-management API, and dashboard statistics API are implemented.
 - Frontend is still the default Vite starter screen.
 
 ## Next Task
-Implement dashboard statistics and incident filtering improvements.
+Implement the React frontend and connect it to the backend APIs.
 
 ## Remaining Development Phases
-1. Dashboard statistics and filtering.
-2. React frontend implementation.
-3. Integration testing, error handling and responsive UI.
-4. README, screenshots and final assessment review.
+1. React frontend implementation.
+2. Integration testing, error handling and responsive UI.
+3. README, screenshots and final assessment review.
 
 ## Development Rules
 - Implement one task at a time.
@@ -92,3 +91,11 @@ Implement dashboard statistics and incident filtering improvements.
 - Added status updates restricted to ADMIN users or the ENGINEER assigned to that incident.
 - Validated incident fields, filters, status values, IDs, and assignee roles.
 - Added automated API tests using isolated model stubs; live MongoDB persistence remains unverified.
+
+### Phase 7: Dashboard Statistics API — Completed
+
+- Added authenticated GET /api/dashboard/stats using MongoDB aggregation rather than loading incident documents.
+- ADMIN counts include all incidents; ENGINEER counts include only incidents assigned to that user.
+- Returns total, OPEN, IN_PROGRESS, and RESOLVED counts, with explicit zeros for empty results.
+- Added automated role-scope, count, zero-result, authentication, and database-error tests.
+- Full automated suite passed; tests use model stubs and do not verify live MongoDB integration.

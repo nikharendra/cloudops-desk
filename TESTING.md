@@ -67,10 +67,11 @@ curl.exe -i http://localhost:5000/api/unknown
 - Server startup: Verified manually.
 - Health endpoint: Verified manually.
 - Unknown API route: Verified manually.
-- Automated backend tests: Authentication and Incident API tests implemented (16 passing).
+- Automated backend tests: Authentication, Incident API, and Dashboard API tests implemented (21 passing).
 - MongoDB integration tests: Not implemented yet.
 - Authentication tests: See the Authentication Tests section below.
 - Incident-management tests: See the Incident API Tests section below.
+- Dashboard statistics tests: See the Dashboard API Tests section below.
 
 ## MongoDB Connection Tests
 
@@ -134,3 +135,21 @@ Note: Authentication tests use stubbed User queries and do not verify database p
 **Result:** PASS (16 tests)
 
 Note: Tests use isolated model stubs and do not connect to MongoDB; database persistence and live database/API integration remain unverified.
+
+## Dashboard API Tests
+
+**Command:** `npm test`
+**Working directory:** `server/`
+
+**Actual:** Node.js test runner reported 21 tests passed and 0 failed (7 authentication tests, 9 Incident API tests, and 5 Dashboard API tests).
+
+**Verified cases:**
+- ADMIN aggregation matches all incidents and returns total plus per-status counts.
+- ENGINEER aggregation scopes counts to incidents assigned to that user.
+- An empty aggregation result returns zero for total and each status count.
+- Missing and invalid authentication are rejected.
+- Aggregation failures use the centralized generic error response.
+
+**Result:** PASS (21 tests)
+
+Note: Dashboard tests stub the Mongoose aggregation and user lookup; live MongoDB integration and persisted incident counts were not tested.

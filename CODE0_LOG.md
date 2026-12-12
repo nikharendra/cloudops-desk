@@ -86,3 +86,10 @@ MongoDB connectivity, authentication, and incident-management functionality have
 - Work: Added authenticated incident creation, filtered listing, single-incident retrieval, ADMIN assignment to ENGINEER users, and status updates. ADMIN can update any incident status; an ENGINEER can update status only when assigned to that incident.
 - Independent verification: Ran `npm test` from `server/`; Node's test runner reported 16 tests passed and 0 failed, including 9 incident API tests for successful operations, input/ID validation, missing records, authentication, role/assignment restrictions, and simulated database errors.
 - Outcome: API behavior passed the automated tests using isolated model stubs. Live MongoDB persistence/API integration remains unverified.
+
+### Activity 8: Dashboard Statistics API
+
+- Tool: Code0 (VS Code extension)
+- Work: Added authenticated `GET /api/dashboard/stats` using MongoDB aggregation. ADMIN receives counts across all incidents; ENGINEER receives counts only for assigned incidents. Empty aggregation results return zero for total, OPEN, IN_PROGRESS, and RESOLVED.
+- Independent verification: Ran `npm test` from `server/`; the Node.js test runner reported 21 tests passed and 0 failed, including dashboard role-scope, status count, zero-result, authentication, and simulated database-error checks.
+- Outcome: Dashboard API behavior passed automated tests using model stubs. Live MongoDB integration and persisted aggregation results remain unverified.
