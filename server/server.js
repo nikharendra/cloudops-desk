@@ -7,6 +7,7 @@ const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
+const incidentRoutes = require('./routes/incidentRoutes');
 
 const app = express();
 
@@ -21,6 +22,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/incidents', incidentRoutes);
 
 app.use('/api', (req, res, next) => {
   const error = new Error(`API route not found: ${req.originalUrl}`);
