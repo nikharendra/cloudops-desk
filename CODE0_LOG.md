@@ -58,3 +58,10 @@ MongoDB connectivity, authentication, and incident-management functionality have
 - Independent verification: Confirmed MongoDB connection, HTTP 200 health response, and HTTP 404 unknown-route response.
 - Issue encountered: Node.js default DNS SRV lookup timed out. Explicit DNS server configuration resolved the issue.
 - Outcome: MongoDB Atlas connection and backend startup verified successfully.
+
+### Activity 4: User Model
+
+- Tool: Code0 (VS Code extension)
+- Work: Created the Mongoose User model with the agreed fields and validation options.
+- Independent verification: Inspected the generated file and confirmed the approved Node.js schema assertions passed.
+- Outcome: User model schema created and verified. Authentication and password hashing remain pending.
