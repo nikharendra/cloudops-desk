@@ -1,0 +1,52 @@
+# Code0 Development Activity Log
+
+## Activity 1 — Backend Project Inspection
+
+**Tool:** Code0 (VS Code extension)
+**Activity:** Read-only project inspection
+
+**What I asked Code0 to do:**
+Inspect the existing CloudOps Desk project, identify installed dependencies, check for an Express entry point, and recommend a minimal backend structure.
+
+**What Code0 helped with:**
+- Identified the React/Vite frontend structure.
+- Identified installed backend dependencies.
+- Confirmed that the Express entry point was missing.
+- Suggested a modular backend structure.
+
+**Independent verification:**
+- Reviewed the actual project directory.
+- Checked package.json and installed dependencies.
+- Confirmed that no application source files existed in the server directory.
+
+**Outcome:**
+Understood the existing project structure and identified the next backend implementation task.
+
+---
+
+## Activity 2 — Express Backend Foundation
+
+**Tool:** Code0 (VS Code extension)
+**Activity:** Express server implementation
+
+**What I asked Code0 to do:**
+Create a minimal Express server with CORS, JSON parsing, a health-check endpoint, not-found handling, and centralized error handling.
+
+**What Code0 helped with:**
+- Created server/server.js.
+- Configured Express middleware.
+- Implemented GET /api/health.
+- Implemented API not-found handling.
+- Implemented centralized error responses.
+
+**Independent verification:**
+- Reviewed the generated source code.
+- Started the server using npm run dev from the server directory.
+- Tested GET /api/health using curl.exe and received HTTP 200.
+- Tested GET /api/unknown using curl.exe and received HTTP 404.
+
+**Outcome:**
+The Express backend foundation was implemented and both tested endpoints returned the expected responses.
+
+**Limitations:**
+MongoDB connectivity, authentication, and incident-management functionality have not yet been implemented.
