@@ -65,3 +65,10 @@ MongoDB connectivity, authentication, and incident-management functionality have
 - Work: Created the Mongoose User model with the agreed fields and validation options.
 - Independent verification: Inspected the generated file and confirmed the approved Node.js schema assertions passed.
 - Outcome: User model schema created and verified. Authentication and password hashing remain pending.
+
+### Activity 5: Authentication Module
+
+- Tool: Code0 (VS Code extension)
+- Work: Added bcrypt password hashing, login and authenticated profile endpoints, JWT verification middleware, ADMIN/ENGINEER role authorization, and a local interactive account-provisioning CLI. Public registration is not exposed.
+- Independent verification: Ran `npm test` from `server/`; all 6 authentication tests passed, covering successful login and safe profile output, incorrect credentials, invalid input, missing/invalid JWTs, authenticated `/api/auth/me`, and role restrictions.
+- Outcome: Backend authentication behavior passed the automated checks. The tests use stubbed User queries; live MongoDB persistence/API integration and interactive CLI execution remain unverified.
