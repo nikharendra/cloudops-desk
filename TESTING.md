@@ -193,8 +193,29 @@ npm run build
 
 **Result:** PASS
 
-### Current Verification Limitations
+## Final Deployment and Integration Verification
 
-- Automated backend tests: 21 passed, 0 failed.
-- Live MongoDB integration and persisted backend records: not yet verified.
-- Full deployed frontend/backend integration: pending deployment.
+**Deployment**
+- Frontend: https://cloudops-desk-client.onrender.com
+- Backend: https://cloudops-desk-api.onrender.com
+- Health endpoint: https://cloudops-desk-api.onrender.com/api/health
+
+**Manually verified deployed workflows**
+- ADMIN login and dashboard.
+- ENGINEER login and assigned incidents.
+- Incident creation and viewing.
+- Incident status updates and persistence after refresh.
+- ADMIN assignment of incidents to engineers.
+- ENGINEER restrictions on ADMIN-only functionality.
+
+**Automated verification**
+- Backend: 21 tests passed, 0 failed.
+- Frontend ESLint: passed.
+- Frontend production build: successful (93 modules transformed).
+
+**Verification notes**
+- Automated backend tests use isolated model stubs; they do not independently verify MongoDB persistence.
+- Live application workflows were separately verified through the deployed frontend and backend.
+- Broader production security, load, and concurrency testing has not been performed.
+
+**Overall Result:** Core assessment workflows and deployed application integration verified.
