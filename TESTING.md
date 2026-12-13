@@ -153,3 +153,48 @@ Note: Tests use isolated model stubs and do not connect to MongoDB; database per
 **Result:** PASS (21 tests)
 
 Note: Dashboard tests stub the Mongoose aggregation and user lookup; live MongoDB integration and persisted incident counts were not tested.
+
+## Frontend Verification
+
+### Test 1 — ESLint
+
+**Command:**
+npm run lint
+
+**Working directory:** client/
+
+**Actual:** ESLint completed with no errors.
+
+**Result:** PASS
+
+### Test 2 — Production Build
+
+**Command:**
+npm run build
+
+**Working directory:** client/
+
+**Actual:**
+- Vite production build completed successfully.
+- 93 modules transformed.
+- Generated production assets successfully.
+
+**Result:** PASS
+
+### Test 3 — Incident Status Update and Persistence
+
+**Method:** Manual browser testing.
+
+**Verified:**
+- Updated an incident status to IN_PROGRESS.
+- Confirmed the incident was hidden when the list was filtered to OPEN.
+- Selected All statuses and confirmed the incident displayed as IN_PROGRESS.
+- Refreshed the browser and confirmed the updated status remained.
+
+**Result:** PASS
+
+### Current Verification Limitations
+
+- Automated backend tests: 21 passed, 0 failed.
+- Live MongoDB integration and persisted backend records: not yet verified.
+- Full deployed frontend/backend integration: pending deployment.
